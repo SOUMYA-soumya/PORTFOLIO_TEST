@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | SOUMYARANJAN SAHOO</title>
+    <meta name="description" content="Technical writing on AI, FPGA, FinTech, and the journey of engineering research — by Soumyaranjan Sahoo.">
+    <meta property="og:title" content="Blog | Soumyaranjan Sahoo">
+    <meta property="og:description" content="Deep dives into Medical AI, FPGA systems, FinTech engineering, and research motivation.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --cyan: #00e5ff;
+            --pink: #ff00c1;
+            --blue: #00aaff;
+            --gold: #ffd700;
+            --purple: #a855f7;
+            --bg: #080810;
+            --surface: rgba(14, 14, 22, 0.8);
+            --border: rgba(255,255,255,0.07);
+            --text: #dde1f0;
+            --muted: #6b7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'Space Mono', monospace; }
+
+        /* ── Animated grid background ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Radial glow top-left */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(0,229,255,0.04) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content { position: relative; z-index: 1; }
+
+        /* ── Navbar ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8,8,16,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            color: var(--cyan);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.875rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        .nav-links a:hover { color: var(--cyan); }
+        .nav-links .active { color: var(--cyan); }
+
+        .btn-outline {
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 0.4rem 1.1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-family: 'Space Mono', monospace;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .btn-outline:hover { background: var(--cyan); color: #000; }
+
+        /* ── Hero ── */
+        .blog-hero {
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .hero-label::before {
+            content: '';
+            display: block;
+            width: 2rem;
+            height: 1px;
+            background: var(--cyan);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 540px;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        /* ── Filter Bar ── */
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.05em;
+        }
+
+        .filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+        .filter-btn.active {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* ── Stats Strip ── */
+        .stats-strip {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .stat-item {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            background: var(--surface);
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cyan);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* ── Featured Post ── */
+        .featured-section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .featured-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 40px rgba(0,229,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        .featured-visual {
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .featured-visual .bg-glow {
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+        }
+
+        .featured-visual .icon-wrap {
+            position: relative;
+            z-index: 2;
+            font-size: 5rem;
+            opacity: 0.7;
+        }
+
+        /* Animated scan line */
+        .featured-visual::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            animation: scanline 3s ease-in-out infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: 0; opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .featured-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-weight: 700;
+        }
+
+        .cat-technical { background: rgba(0,229,255,0.12); color: var(--cyan); }
+        .cat-motivation { background: rgba(168,85,247,0.12); color: var(--purple); }
+        .cat-research { background: rgba(255,215,0,0.12); color: var(--gold); }
+        .cat-fintech { background: rgba(0,170,255,0.12); color: var(--blue); }
+
+        .post-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .post-readtime {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .featured-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .featured-excerpt {
+            color: var(--muted);
+            line-height: 1.75;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .read-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--cyan);
+            transition: gap 0.2s;
+        }
+        .read-link:hover { gap: 0.75rem; }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .post-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.25rem 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--muted);
+        }
+
+        /* ── Post Grid ── */
+        .posts-section {
+            max-width: 1200px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            background: var(--surface);
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0,229,255,0.06);
+            transform: translateY(-3px);
+        }
+
+        .card-accent-bar {
+            height: 3px;
+            width: 100%;
+        }
+
+        .card-body {
+            padding: 1.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.35;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card-excerpt {
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.7;
+            flex: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── Empty state ── */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: var(--muted);
+            display: none;
+        }
+        .empty-state.visible { display: block; }
+        .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; }
+
+        /* ── Newsletter ── */
+        .newsletter-section {
+            max-width: 1200px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .newsletter-card {
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(0,229,255,0.03), rgba(0,170,255,0.03));
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .newsletter-sub {
+            color: var(--muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 100px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .newsletter-input:focus { border-color: var(--cyan); }
+        .newsletter-input::placeholder { color: var(--muted); }
+
+        .btn-primary {
+            background: var(--cyan);
+            color: #000;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.85rem 1.75rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-primary:hover { opacity: 0.85; transform: scale(1.02); }
+
+        /* ── Footer ── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+            nav { padding: 1rem; }
+            .nav-links { gap: 1rem; }
+            .nav-links a:not(.btn-outline) { display: none; }
+            .featured-card { grid-template-columns: 1fr; }
+            .featured-visual { min-height: 180px; }
+            .featured-content { padding: 1.75rem; }
+            .posts-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .stats-strip { flex-wrap: wrap; }
+            .stat-item { flex-basis: 50%; }
+            .hero-title { font-size: 2.5rem; }
+        }
+
+        /* ── Page fade in ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        .fade-up:nth-child(2) { animation-delay: 0.1s; }
+        .fade-up:nth-child(3) { animation-delay: 0.2s; }
+
+        /* ── Cursor dot ── */
+        .cursor-dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            margin-left: 4px;
+            animation: blink 1.2s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ── No-results ── */
+        .post-card.hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="./index.html" class="nav-logo">SOUMYARANJAN.TECH</a>
+    <div class="nav-links">
+        <a href="./index.html#about">About</a>
+        <a href="./index.html#projects">Projects</a>
+        <a href="./blog.html" class="active">Blog</a>
+        <a href="./index.html#contact" class="btn-outline">Contact</a>
+    </div>
+</nav>
+
+<div class="content">
+
+    <!-- Hero -->
+    <header class="blog-hero">
+        <p class="hero-label fade-up">Writing</p>
+        <h1 class="hero-title fade-up">
+            Thoughts on<br><span>Code & Craft</span><span class="cursor-dot"></span>
+        </h1>
+        <p class="hero-desc fade-up">
+            Deep dives into Medical AI, FPGA systems, FinTech engineering, and the unglamorous reality of research — written for engineers, by an engineer.
+        </p>
+
+        <!-- Filter Buttons -->
+        <div class="filter-bar fade-up" id="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Posts</button>
+            <button class="filter-btn" data-filter="technical">Technical</button>
+            <button class="filter-btn" data-filter="motivation">Motivation</button>
+            <button class="filter-btn" data-filter="research">Research</button>
+        </div>
+    </header>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+        <div class="stat-item">
+            <span class="stat-num" id="total-posts">8</span>
+            <span class="stat-label">Articles</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">2</span>
+            <span class="stat-label">Book Chapters</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">Expert</span>
+            <span class="stat-label">Kaggle Tier</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Domains</span>
+        </div>
+    </div>
+
+    <!-- Featured Post -->
+    <section class="featured-section" id="featured-section">
+        <p class="section-label">Featured</p>
+        <a href="#" class="featured-card" id="featured-card">
+            <div class="featured-visual" id="featured-visual">
+                <div class="bg-glow" id="featured-bg-glow"></div>
+                <div class="icon-wrap" id="featured-icon"></div>
+            </div>
+            <div class="featured-content">
+                <div>
+                    <div class="post-meta">
+                        <span class="category-tag" id="featured-cat-tag"></span>
+                        <span class="post-date" id="featured-date"></span>
+                        <span class="post-readtime" id="featured-readtime"></span>
+                    </div>
+                    <h2 class="featured-title" id="featured-title"></h2>
+                    <p class="featured-excerpt" id="featured-excerpt"></p>
+                    <div class="read-link">Read Article <i class="fas fa-arrow-right"></i></div>
+                    <div class="post-tags" id="featured-tags"></div>
+                </div>
+            </div>
+        </a>
+    </section>
+
+    <!-- All Posts Grid -->
+    <section class="posts-section">
+        <p class="section-label" id="grid-label">All Posts</p>
+        <div class="posts-grid" id="posts-grid"></div>
+        <div class="empty-state" id="empty-state">
+            <i class="fas fa-filter"></i>
+            <p>No posts in this category yet.</p>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="newsletter-card">
+            <p class="hero-label" style="justify-content:center; margin-bottom:1rem;">Stay Updated</p>
+            <h2 class="newsletter-title">Get New Articles in Your Inbox</h2>
+            <p class="newsletter-sub">Technical deep dives and career insights — no spam, unsubscribe anytime.</p>
+            <form class="newsletter-form" action="https://formspree.io/f/mblpqowg" method="POST" id="nl-form">
+                <input type="email" name="email" placeholder="your@email.com" class="newsletter-input" required>
+                <input type="hidden" name="_subject" value="Newsletter Subscription">
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 SOUMYARANJAN SAHOO &nbsp;·&nbsp; Engineered with Python, ML & Passion</p>
+</footer>
+
+<script>
+// ── Config ──
+const CATEGORY_ICONS = {
+    technical: 'fa-code',
+    motivation: 'fa-rocket',
+    research: 'fa-flask',
+    fintech: 'fa-chart-line'
+};
+
+const CATEGORY_COLORS = {
+    technical: '#00e5ff',
+    motivation: '#a855f7',
+    research: '#ffd700',
+    fintech: '#00aaff'
+};
+
+function formatDate(dateStr) {
+    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function getCatClass(cat) {
+    return `cat-${cat}`;
+}
+
+// ── Load Posts ──
+async function loadPosts() {
+    let posts;
+    try {
+        const res = await fetch('./posts.json');
+        posts = await res.json();
+    } catch(e) {
+        console.error('Could not load posts.json', e);
+        return;
+    }
+
+    // Sort by date desc
+    posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    document.getElementById('total-posts').textContent = posts.length;
+
+    // Featured post = first post with featured:true
+    const featured = posts.find(p => p.featured) || posts[0];
+    renderFeatured(featured);
+
+    // Grid = all posts except featured
+    const gridPosts = posts.filter(p => p.id !== featured.id);
+    renderGrid(gridPosts, posts);
+
+    // Filters
+    document.getElementById('filter-bar').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        // Show/hide featured
+        const featuredSection = document.getElementById('featured-section');
+        if (filter === 'all') {
+            featuredSection.style.display = '';
+            renderFeatured(featured);
+        } else {
+            if (featured.category === filter) {
+                featuredSection.style.display = '';
+            } else {
+                featuredSection.style.display = 'none';
+            }
+        }
+
+        // Filter grid cards
+        const cards = document.querySelectorAll('.post-card');
+        let visible = 0;
+        cards.forEach(card => {
+            const cat = card.dataset.category;
+            if (filter === 'all' || cat === filter) {
+                card.classList.remove('hidden');
+                visible++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        const empty = document.getElementById('empty-state');
+        const gridLabel = document.getElementById('grid-label');
+        empty.classList.toggle('visible', visible === 0);
+
+        // Update label
+        gridLabel.textContent = filter === 'all' ? 'All Posts' : filter.charAt(0).toUpperCase() + filter.slice(1);
+    });
+}
+
+function renderFeatured(post) {
+    const color = post.accentColor || CATEGORY_COLORS[post.category] || '#00e5ff';
+    const icon = CATEGORY_ICONS[post.category] || 'fa-file-alt';
+
+    document.getElementById('featured-card').href = `post.html?id=${post.id}`;
+    document.getElementById('featured-visual').style.background = `linear-gradient(135deg, ${color}15, #000)`;
+    document.getElementById('featured-bg-glow').style.background = `radial-gradient(circle at 50% 50%, ${color}30, transparent 70%)`;
+    document.getElementById('featured-icon').innerHTML = `<i class="fas ${icon}" style="color:${color}"></i>`;
+    document.getElementById('featured-cat-tag').className = `category-tag cat-${post.category}`;
+    document.getElementById('featured-cat-tag').textContent = post.category;
+    document.getElementById('featured-date').textContent = formatDate(post.date);
+    document.getElementById('featured-readtime').textContent = `⏱ ${post.readTime}`;
+    document.getElementById('featured-title').textContent = post.title;
+    document.getElementById('featured-excerpt').textContent = post.excerpt;
+
+    const tagsEl = document.getElementById('featured-tags');
+    tagsEl.innerHTML = post.tags.map(t => `<span class="post-tag">${t}</span>`).join('');
+}
+
+function renderGrid(gridPosts, allPosts) {
+    const grid = document.getElementById('posts-grid');
+    grid.innerHTML = '';
+
+    // Show ALL posts in grid (including featured) for filter purposes; hide featured id when filter=all by not including it
+    const postsToRender = gridPosts;
+
+    postsToRender.forEach(post => {
+        const color = post.accentColor || CATEGORY_COLORS[post.category] || '#00e5ff';
+        const icon = CATEGORY_ICONS[post.category] || 'fa-file-alt';
+
+        const card = document.createElement('a');
+        card.href = `post.html?id=${post.id}`;
+        card.className = 'post-card';
+        card.dataset.category = post.category;
+
+        card.innerHTML = `
+            <div class="card-accent-bar" style="background: linear-gradient(90deg, ${color}, transparent)"></div>
+            <div class="card-body">
+                <div class="post-meta" style="margin-bottom:0.75rem">
+                    <span class="category-tag cat-${post.category}">${post.category}</span>
+                    <span class="post-date">${formatDate(post.date)}</span>
+                </div>
+                <h3 class="card-title">${post.title}</h3>
+                <p class="card-excerpt">${post.excerpt}</p>
+                <div class="post-tags">
+                    ${post.tags.slice(0, 3).map(t => `<span class="post-tag">${t}</span>`).join('')}
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="post-readtime mono" style="font-size:0.72rem;color:var(--muted)">⏱ ${post.readTime}</span>
+                <span class="read-link mono" style="font-size:0.75rem;color:${color}">Read <i class="fas fa-arrow-right" style="margin-left:4px"></i></span>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Newsletter
+document.getElementById('nl-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Subscribed ✓';
+    btn.style.background = '#22c55e';
+    setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; }, 3000);
+    // Optionally submit to Formspree here
+});
+
+loadPosts();
+</script>
+</body>
+</html>

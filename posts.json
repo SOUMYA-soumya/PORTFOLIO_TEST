@@ -1,0 +1,90 @@
+[
+  {
+    "id": "melanoma-efficientnet-deep-dive",
+    "title": "How I Got 0.9941 AUC on Melanoma Detection",
+    "date": "2026-03-15",
+    "tags": ["Deep Learning", "Medical AI", "PyTorch", "EfficientNet"],
+    "category": "technical",
+    "excerpt": "A complete breakdown of the dual-stream EfficientNet-B7 architecture, offline CTE map computation, and the anatomically stratified testing strategy that pushed performance beyond state-of-the-art.",
+    "readTime": "10 min",
+    "featured": true,
+    "accentColor": "#ff00c1"
+  },
+  {
+    "id": "fpga-cnn-acceleration",
+    "title": "Running a CNN on FPGA: What Nobody Tells You",
+    "date": "2026-02-28",
+    "tags": ["FPGA", "Hardware", "Edge AI", "PolarFire"],
+    "category": "technical",
+    "excerpt": "Lessons from deploying a real-time visual tracking pipeline on the Microchip PolarFire SoC — memory bottlenecks, clock domain crossings, and why simulation always lies to you.",
+    "readTime": "12 min",
+    "featured": true,
+    "accentColor": "#ffd700"
+  },
+  {
+    "id": "fintech-jwt-flask",
+    "title": "JWT Auth in Flask for FinTech Apps — The Right Way",
+    "date": "2026-01-18",
+    "tags": ["Flask", "FinTech", "Security", "Python"],
+    "category": "technical",
+    "excerpt": "From the Udra Finance internship: how we structured JWT refresh flows, cut API response times by 40%, and made authentication resistant to token replay attacks.",
+    "readTime": "7 min",
+    "featured": false,
+    "accentColor": "#00e5ff"
+  },
+  {
+    "id": "from-btech-to-book-author",
+    "title": "How I Got a Wiley Book Chapter Accepted as a 3rd-Year Student",
+    "date": "2026-03-28",
+    "tags": ["Career", "Writing", "Motivation", "Research"],
+    "category": "motivation",
+    "excerpt": "The cold emails, the rejections, the exact framework I used to structure a chapter on Agentic AI for Scrivener Publishing — and why every engineering student should start writing now.",
+    "readTime": "6 min",
+    "featured": true,
+    "accentColor": "#00aaff"
+  },
+  {
+    "id": "iit-internship-guide",
+    "title": "Getting a Research Internship at IIT as a 2nd-Year Student",
+    "date": "2025-12-10",
+    "tags": ["Career", "Internship", "Motivation", "IIT"],
+    "category": "motivation",
+    "excerpt": "No CGPA cutoff, no connections, no referrals. Here is exactly how I cold-emailed my way into an IIT Hyderabad research position — the email template, the follow-up, and what made professors say yes.",
+    "readTime": "5 min",
+    "featured": false,
+    "accentColor": "#a855f7"
+  },
+  {
+    "id": "deepfake-cross-dataset",
+    "title": "Why Deepfake Detection Fails Across Datasets — And How We Fixed It",
+    "date": "2026-02-10",
+    "tags": ["Deep Learning", "Computer Vision", "Security", "Research"],
+    "category": "research",
+    "excerpt": "The core challenge of deepfake detection is not accuracy on a benchmark — it is generalization. Here is the ensemble architecture behind DeepGuard and the domain-shift problem we had to solve.",
+    "readTime": "9 min",
+    "featured": false,
+    "accentColor": "#00aaff"
+  },
+  {
+    "id": "kaggle-expert-medical-imaging",
+    "title": "From Zero to Kaggle Expert in Medical Image Analysis",
+    "date": "2025-11-20",
+    "tags": ["Kaggle", "Medical AI", "Career", "Computer Vision"],
+    "category": "motivation",
+    "excerpt": "The exact learning path, competition strategy, and GPU optimization tricks I used to reach Expert tier in medical imaging competitions — including the mistakes that cost me silver medals.",
+    "readTime": "8 min",
+    "featured": false,
+    "accentColor": "#ff00c1"
+  },
+  {
+    "id": "agentic-ai-decentralized",
+    "title": "The ETHOS Framework: Merging Agentic AI with Decentralized Systems",
+    "date": "2026-03-05",
+    "tags": ["Agentic AI", "Research", "Architecture", "Blockchain"],
+    "category": "research",
+    "excerpt": "A preview of my accepted book chapter — the Sovereign Agent concept, Device Agent frameworks, and why decentralized trust is the missing layer in current LLM deployment architectures.",
+    "readTime": "11 min",
+    "featured": false,
+    "accentColor": "#ffd700"
+  }
+]

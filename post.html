@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Post | SOUMYARANJAN SAHOO</title>
+    <meta name="description" id="page-desc" content="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <style>
+        :root {
+            --cyan: #00e5ff;
+            --pink: #ff00c1;
+            --blue: #00aaff;
+            --gold: #ffd700;
+            --purple: #a855f7;
+            --bg: #080810;
+            --surface: rgba(14,14,22,0.85);
+            --border: rgba(255,255,255,0.07);
+            --text: #dde1f0;
+            --muted: #6b7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none; z-index: 0;
+        }
+
+        .content { position: relative; z-index: 1; }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(8,8,16,0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Space Mono', monospace; font-size: 0.95rem;
+            color: var(--cyan); text-decoration: none; letter-spacing: 0.05em;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.85rem; color: var(--muted); text-decoration: none;
+            transition: color 0.2s; font-weight: 600;
+        }
+        .nav-links a:hover { color: var(--cyan); }
+
+        .btn-back {
+            display: flex; align-items: center; gap: 0.5rem;
+            border: 1px solid var(--border); color: var(--muted);
+            padding: 0.4rem 1rem; border-radius: 100px;
+            font-size: 0.78rem; font-family: 'Space Mono', monospace;
+            text-decoration: none; transition: all 0.2s;
+        }
+        .btn-back:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* ── Loading Skeleton ── */
+        #loading-screen {
+            min-height: 100vh; display: flex; align-items: center;
+            justify-content: center; flex-direction: column; gap: 1rem;
+        }
+
+        .loader-ring {
+            width: 40px; height: 40px;
+            border: 2px solid var(--border);
+            border-top-color: var(--cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .loader-text {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted);
+        }
+
+        /* ── Post Hero ── */
+        #post-hero {
+            padding: 8rem 2rem 0;
+            max-width: 860px; margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            color: var(--muted); margin-bottom: 2rem;
+        }
+        .breadcrumb a { color: var(--cyan); text-decoration: none; }
+        .breadcrumb span { opacity: 0.4; }
+
+        .post-category-badge {
+            display: inline-block;
+            font-family: 'Space Mono', monospace; font-size: 0.68rem;
+            letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700;
+            padding: 0.35rem 1rem; border-radius: 100px;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800; color: #fff; line-height: 1.1;
+            letter-spacing: -0.03em; margin-bottom: 1.5rem;
+        }
+
+        .post-hero-excerpt {
+            font-size: 1.15rem; color: #9ca3af;
+            line-height: 1.75; margin-bottom: 2rem;
+            font-family: 'Lora', serif; font-style: italic;
+        }
+
+        .post-meta-bar {
+            display: flex; flex-wrap: wrap; gap: 1.5rem;
+            align-items: center; padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+
+        .meta-item {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted);
+        }
+
+        .meta-item i { color: var(--cyan); font-size: 0.7rem; }
+
+        .post-tags-bar {
+            display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto;
+        }
+
+        .post-tag-sm {
+            font-family: 'Space Mono', monospace; font-size: 0.65rem;
+            padding: 0.25rem 0.65rem; border: 1px solid var(--border);
+            border-radius: 100px; color: var(--muted);
+        }
+
+        /* ── Accent line under hero ── */
+        .hero-accent-line {
+            width: 100%; height: 1px; max-width: 860px; margin: 0 auto 3rem;
+            background: linear-gradient(90deg, var(--cyan), transparent);
+            position: relative;
+        }
+
+        /* ── Article Body ── */
+        #post-body-wrapper {
+            max-width: 860px; margin: 0 auto;
+            padding: 0 2rem 6rem;
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* ── Prose Styles ── */
+        #post-body {
+            font-family: 'Lora', serif;
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #c8cdd8;
+        }
+
+        #post-body h1, #post-body h2, #post-body h3, #post-body h4 {
+            font-family: 'Syne', sans-serif;
+            color: #fff; margin: 2.5rem 0 1rem;
+            letter-spacing: -0.02em;
+        }
+        #post-body h1 { font-size: 2rem; font-weight: 800; }
+        #post-body h2 {
+            font-size: 1.4rem; font-weight: 700;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        #post-body h3 { font-size: 1.15rem; font-weight: 700; color: var(--cyan); }
+
+        #post-body p { margin-bottom: 1.5rem; }
+
+        #post-body a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+        #post-body a:hover { opacity: 0.8; }
+
+        #post-body strong { color: #fff; font-weight: 700; }
+
+        #post-body em { color: #9ca3af; }
+
+        #post-body blockquote {
+            border-left: 3px solid var(--cyan);
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            background: rgba(0,229,255,0.04);
+            border-radius: 0 0.5rem 0.5rem 0;
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        #post-body blockquote strong { color: #dde1f0; }
+
+        #post-body code {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85em;
+            background: rgba(255,255,255,0.06);
+            padding: 0.15em 0.45em; border-radius: 4px;
+            color: var(--cyan);
+        }
+
+        #post-body pre {
+            background: #0d1117 !important;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        #post-body pre code {
+            background: none; padding: 0; color: inherit;
+            font-size: 0.875rem; line-height: 1.6;
+        }
+
+        /* Copy button on code blocks */
+        .copy-btn {
+            position: absolute; top: 0.75rem; right: 0.75rem;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            color: var(--muted); font-family: 'Space Mono', monospace;
+            font-size: 0.65rem; padding: 0.3rem 0.7rem; border-radius: 4px;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .copy-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        #post-body ul, #post-body ol {
+            padding-left: 1.75rem; margin-bottom: 1.5rem;
+        }
+
+        #post-body li { margin-bottom: 0.5rem; }
+
+        #post-body table {
+            width: 100%; border-collapse: collapse; margin: 2rem 0;
+            font-family: 'Space Mono', monospace; font-size: 0.8rem;
+        }
+
+        #post-body th {
+            background: rgba(0,229,255,0.08); color: var(--cyan);
+            padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--cyan);
+            font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+        }
+
+        #post-body td {
+            padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: var(--text);
+        }
+
+        #post-body tr:last-child td { border-bottom: none; }
+        #post-body tr:hover td { background: rgba(255,255,255,0.02); }
+
+        #post-body hr {
+            border: none; border-top: 1px solid var(--border); margin: 3rem 0;
+        }
+
+        /* ── Sidebar ── */
+        .post-sidebar {
+            position: sticky; top: 6rem;
+        }
+
+        .sidebar-section {
+            border: 1px solid var(--border); border-radius: 0.75rem;
+            overflow: hidden; margin-bottom: 1.5rem;
+            background: var(--surface); backdrop-filter: blur(8px);
+        }
+
+        .sidebar-header {
+            padding: 0.85rem 1.25rem;
+            font-family: 'Space Mono', monospace; font-size: 0.68rem;
+            letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toc-list { padding: 1rem 1.25rem; list-style: none; }
+        .toc-item {
+            padding: 0.3rem 0;
+            font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--muted);
+        }
+        .toc-item a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .toc-item a:hover { color: var(--cyan); }
+        .toc-item.toc-h3 { padding-left: 0.75rem; font-size: 0.65rem; }
+        .toc-item.active a { color: var(--cyan); }
+
+        .author-card { padding: 1.25rem; text-align: center; }
+        .author-avatar {
+            width: 56px; height: 56px; border-radius: 50%;
+            border: 2px solid var(--cyan); margin: 0 auto 0.75rem;
+            object-fit: cover;
+        }
+        .author-name {
+            font-weight: 700; color: #fff; font-size: 0.9rem; margin-bottom: 0.25rem;
+        }
+        .author-bio { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+        .author-links { display: flex; justify-content: center; gap: 1rem; margin-top: 0.75rem; }
+        .author-links a { color: var(--muted); font-size: 1rem; transition: color 0.2s; }
+        .author-links a:hover { color: var(--cyan); }
+
+        .share-btns { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .share-btn {
+            display: flex; align-items: center; gap: 0.75rem;
+            background: transparent; border: 1px solid var(--border);
+            color: var(--muted); padding: 0.5rem 0.85rem; border-radius: 6px;
+            font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            cursor: pointer; transition: all 0.2s; text-decoration: none;
+        }
+        .share-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* ── Related Posts ── */
+        .related-section {
+            max-width: 860px; margin: 0 auto 6rem; padding: 0 2rem;
+        }
+
+        .section-label {
+            font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase;
+            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+        }
+        .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .related-card {
+            border: 1px solid var(--border); border-radius: 0.75rem;
+            padding: 1.25rem; background: var(--surface);
+            text-decoration: none; color: inherit; transition: all 0.2s;
+        }
+        .related-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+        .related-card-title { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; line-height: 1.3; }
+        .related-card-meta { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); }
+
+        /* ── Not found ── */
+        #not-found {
+            display: none; min-height: 100vh;
+            align-items: center; justify-content: center;
+            flex-direction: column; gap: 1rem; text-align: center;
+            padding: 2rem;
+        }
+        #not-found i { font-size: 4rem; color: var(--muted); opacity: 0.3; }
+        #not-found h2 { font-size: 1.5rem; color: #fff; }
+        #not-found p { color: var(--muted); }
+
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+            #post-body-wrapper { grid-template-columns: 1fr; }
+            .post-sidebar { display: none; }
+            .related-grid { grid-template-columns: 1fr; }
+            .post-tags-bar { margin-left: 0; }
+            nav { padding: 0.75rem 1rem; }
+            #post-hero { padding: 5rem 1.25rem 0; }
+            #post-body-wrapper { padding: 0 1.25rem 4rem; }
+        }
+
+        /* ── Progress bar ── */
+        #read-progress {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--blue));
+            z-index: 200; width: 0%;
+            transition: width 0.1s;
+            box-shadow: 0 0 8px var(--cyan);
+        }
+
+        /* ── Page fade in ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+        .fade-in-delay { animation: fadeUp 0.5s 0.15s cubic-bezier(0.22,1,0.36,1) both; }
+    </style>
+</head>
+<body>
+
+<div id="read-progress"></div>
+
+<nav>
+    <a href="./index.html" class="nav-logo">SOUMYARANJAN.TECH</a>
+    <div class="nav-links">
+        <a href="./blog.html" class="btn-back"><i class="fas fa-arrow-left"></i> All Posts</a>
+        <a href="./index.html#contact" style="display:none" id="nav-contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Loading -->
+<div id="loading-screen" class="content">
+    <div class="loader-ring"></div>
+    <span class="loader-text">Loading article...</span>
+</div>
+
+<!-- Post Content (hidden until loaded) -->
+<div id="post-content" class="content" style="display:none">
+
+    <article>
+        <header id="post-hero">
+            <div class="breadcrumb">
+                <a href="./blog.html">Blog</a>
+                <span>/</span>
+                <span id="breadcrumb-cat"></span>
+            </div>
+            <span class="post-category-badge" id="hero-badge"></span>
+            <h1 class="post-hero-title" id="hero-title"></h1>
+            <p class="post-hero-excerpt" id="hero-excerpt"></p>
+            <div class="post-meta-bar">
+                <div class="meta-item"><i class="fas fa-user"></i> Soumyaranjan Sahoo</div>
+                <div class="meta-item"><i class="fas fa-calendar"></i> <span id="meta-date"></span></div>
+                <div class="meta-item"><i class="fas fa-clock"></i> <span id="meta-readtime"></span></div>
+                <div class="post-tags-bar" id="hero-tags"></div>
+            </div>
+        </header>
+
+        <div class="hero-accent-line" id="hero-accent"></div>
+
+        <div id="post-body-wrapper">
+            <div id="post-body"></div>
+            <aside class="post-sidebar">
+                <!-- Author -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">Author</div>
+                    <div class="author-card">
+                        <img src="./PROFILE.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'56\' height=\'56\'><rect width=\'56\' height=\'56\' fill=\'%23111\' rx=\'28\'/><circle cx=\'28\' cy=\'22\' r=\'10\' fill=\'%2300e5ff\'/><path d=\'M12 52 Q28 38 44 52\' stroke=\'%2300e5ff\' stroke-width=\'3\' fill=\'none\'/></svg>';" alt="Soumyaranjan" class="author-avatar">
+                        <div class="author-name">Soumyaranjan Sahoo</div>
+                        <div class="author-bio">AI · FinTech · FPGA Developer<br>B.Tech ETC @ VSSUT Burla</div>
+                        <div class="author-links">
+                            <a href="https://www.linkedin.com/in/soumyaranjan--sahoo" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://github.com/SOUMYA-soumya" target="_blank"><i class="fab fa-github"></i></a>
+                            <a href="mailto:sahoo.soumyaranjan2040@gmail.com"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOC -->
+                <div class="sidebar-section" id="toc-section">
+                    <div class="sidebar-header">Contents</div>
+                    <ul class="toc-list" id="toc-list"></ul>
+                </div>
+
+                <!-- Share -->
+                <div class="sidebar-section">
+                    <div class="sidebar-header">Share</div>
+                    <div class="share-btns">
+                        <a class="share-btn" id="share-twitter" target="_blank">
+                            <i class="fab fa-x-twitter"></i> Post on X
+                        </a>
+                        <a class="share-btn" id="share-linkedin" target="_blank">
+                            <i class="fab fa-linkedin"></i> Share on LinkedIn
+                        </a>
+                        <button class="share-btn" id="copy-link">
+                            <i class="fas fa-link"></i> <span>Copy Link</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </article>
+
+    <!-- Related Posts -->
+    <section class="related-section">
+        <p class="section-label">More Articles</p>
+        <div class="related-grid" id="related-grid"></div>
+    </section>
+
+</div>
+
+<!-- Not found -->
+<div id="not-found" class="content">
+    <i class="fas fa-file-slash"></i>
+    <h2>Post Not Found</h2>
+    <p>This article doesn't exist or couldn't be loaded.</p>
+    <a href="./blog.html" style="color:var(--cyan);font-family:'Space Mono',monospace;font-size:0.85rem;margin-top:1rem;display:inline-block">← Back to Blog</a>
+</div>
+
+<script>
+const CATEGORY_COLORS = {
+    technical: '#00e5ff', motivation: '#a855f7',
+    research: '#ffd700', fintech: '#00aaff'
+};
+
+const CAT_CLASSES = {
+    technical: 'background:rgba(0,229,255,0.12);color:#00e5ff',
+    motivation: 'background:rgba(168,85,247,0.12);color:#a855f7',
+    research:   'background:rgba(255,215,0,0.12);color:#ffd700',
+    fintech:    'background:rgba(0,170,255,0.12);color:#00aaff'
+};
+
+function formatDate(d) {
+    return new Date(d).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+}
+
+// Reading progress bar
+window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const progress = (window.scrollY / total) * 100;
+    document.getElementById('read-progress').style.width = progress + '%';
+});
+
+// Copy code buttons
+function addCopyButtons() {
+    document.querySelectorAll('#post-body pre').forEach(pre => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn'; btn.textContent = 'Copy';
+        btn.onclick = () => {
+            navigator.clipboard.writeText(pre.querySelector('code').textContent);
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = 'Copy', 1500);
+        };
+        pre.appendChild(btn);
+    });
+}
+
+// Build Table of Contents
+function buildTOC() {
+    const headings = document.querySelectorAll('#post-body h2, #post-body h3');
+    const toc = document.getElementById('toc-list');
+    if (headings.length < 2) {
+        document.getElementById('toc-section').style.display = 'none'; return;
+    }
+    headings.forEach((h, i) => {
+        h.id = `heading-${i}`;
+        const li = document.createElement('li');
+        li.className = `toc-item ${h.tagName === 'H3' ? 'toc-h3' : ''}`;
+        li.dataset.target = `heading-${i}`;
+        li.innerHTML = `<a href="#heading-${i}">${h.textContent}</a>`;
+        toc.appendChild(li);
+    });
+
+    // Intersection observer for active state
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const id = entry.target.id;
+            const tocItem = toc.querySelector(`[data-target="${id}"]`);
+            if (entry.isIntersecting) {
+                toc.querySelectorAll('.toc-item').forEach(i => i.classList.remove('active'));
+                if (tocItem) tocItem.classList.add('active');
+            }
+        });
+    }, { rootMargin: '-80px 0px -60% 0px' });
+
+    headings.forEach(h => observer.observe(h));
+}
+
+// Share buttons
+function setupShare(post) {
+    const url = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent(post.title);
+    document.getElementById('share-twitter').href =
+        `https://twitter.com/intent/tweet?text=${title}&url=${url}&via=soumyaranjan`;
+    document.getElementById('share-linkedin').href =
+        `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+    document.getElementById('copy-link').addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href);
+        const span = document.getElementById('copy-link').querySelector('span');
+        span.textContent = 'Copied!';
+        setTimeout(() => span.textContent = 'Copy Link', 1500);
+    });
+}
+
+// Related posts
+function renderRelated(allPosts, currentPost) {
+    const related = allPosts
+        .filter(p => p.id !== currentPost.id && p.category === currentPost.category)
+        .slice(0, 2);
+    if (related.length === 0) {
+        // Fallback: any 2 posts
+        related.push(...allPosts.filter(p => p.id !== currentPost.id).slice(0, 2));
+    }
+    const grid = document.getElementById('related-grid');
+    grid.innerHTML = related.map(p => `
+        <a href="post.html?id=${p.id}" class="related-card">
+            <div style="margin-bottom:0.5rem">
+                <span style="${CAT_CLASSES[p.category] || ''};font-family:'Space Mono',monospace;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:100px;font-weight:700;">
+                    ${p.category}
+                </span>
+            </div>
+            <div class="related-card-title">${p.title}</div>
+            <div class="related-card-meta">${formatDate(p.date)} · ${p.readTime}</div>
+        </a>
+    `).join('');
+}
+
+async function loadPost() {
+    const params = new URLSearchParams(window.location.search);
+    const postId = params.get('id');
+
+    if (!postId) { showNotFound(); return; }
+
+    try {
+        // Load metadata
+        const postsRes = await fetch('./posts.json');
+        const allPosts = await postsRes.json();
+        const post = allPosts.find(p => p.id === postId);
+
+        if (!post) { showNotFound(); return; }
+
+        // Load markdown content
+        let markdown = '';
+        try {
+            const mdRes = await fetch(`./posts/${postId}.md`);
+            if (!mdRes.ok) throw new Error('Not found');
+            markdown = await mdRes.text();
+        } catch(e) {
+            // Fallback content if .md file not uploaded yet
+            markdown = `# ${post.title}\n\n> ${post.excerpt}\n\n---\n\n## Coming Soon\n\nThis article is currently being written. Check back soon!\n\nIn the meantime, [view my projects](./index.html#projects) or [get in touch](./index.html#contact).`;
+        }
+
+        // Update page meta
+        document.title = `${post.title} | Soumyaranjan Sahoo`;
+        document.getElementById('page-desc').content = post.excerpt;
+
+        // Hero
+        const color = post.accentColor || CATEGORY_COLORS[post.category] || '#00e5ff';
+        document.getElementById('breadcrumb-cat').textContent = post.category;
+        const badge = document.getElementById('hero-badge');
+        badge.textContent = post.category;
+        badge.style.cssText = `${CAT_CLASSES[post.category] || ''};`;
+        document.getElementById('hero-title').textContent = post.title;
+        document.getElementById('hero-excerpt').textContent = post.excerpt;
+        document.getElementById('meta-date').textContent = formatDate(post.date);
+        document.getElementById('meta-readtime').textContent = post.readTime;
+        document.getElementById('hero-accent').style.background =
+            `linear-gradient(90deg, ${color}, transparent)`;
+
+        const tagsEl = document.getElementById('hero-tags');
+        tagsEl.innerHTML = post.tags.map(t =>
+            `<span class="post-tag-sm">${t}</span>`
+        ).join('');
+
+        // Render Markdown
+        marked.setOptions({ breaks: true, gfm: true });
+        document.getElementById('post-body').innerHTML = marked.parse(markdown);
+
+        // Syntax highlight
+        document.querySelectorAll('#post-body pre code').forEach(el => {
+            hljs.highlightElement(el);
+        });
+
+        addCopyButtons();
+        buildTOC();
+        setupShare(post);
+        renderRelated(allPosts, post);
+
+        // Show post, hide loader
+        document.getElementById('loading-screen').style.display = 'none';
+        const postContent = document.getElementById('post-content');
+        postContent.style.display = 'block';
+        postContent.classList.add('fade-in');
+
+    } catch(e) {
+        console.error(e);
+        showNotFound();
+    }
+}
+
+function showNotFound() {
+    document.getElementById('loading-screen').style.display = 'none';
+    const nf = document.getElementById('not-found');
+    nf.style.display = 'flex';
+}
+
+loadPost();
+</script>
+</body>
+</html>
